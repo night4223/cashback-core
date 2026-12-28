@@ -1,0 +1,39 @@
+### Health
+GET http://localhost:8080/actuator/health
+
+### Create a demo customer
+POST http://localhost:8080/api/v1/customers
+Content-Type: application/json
+
+{
+  "fullName": "Cliente Demonstração",
+  "email": "cliente@example.local"
+}
+
+### Create a demo order (replace CUSTOMER_UUID)
+POST http://localhost:8080/api/v1/orders
+Content-Type: application/json
+
+{
+  "customerId": "CUSTOMER_UUID",
+  "amount": 100.00,
+  "idempotencyKey": "pedido-demo-0001"
+}
+
+### Get cashback balance (replace CUSTOMER_UUID)
+GET http://localhost:8080/api/v1/customers/CUSTOMER_UUID/cashback
+
+### Get cashback entries (replace CUSTOMER_UUID)
+GET http://localhost:8080/api/v1/customers/CUSTOMER_UUID/cashback/transactions
+
+### Run local bots (replace token with SIMULATOR_TOKEN from .env)
+POST http://localhost:8080/api/v1/demo/simulations
+Content-Type: application/json
+X-Simulator-Token: local-demo-token-change-me
+
+{
+  "bots": 10,
+  "ordersPerBot": 5,
+  "minOrderAmount": 10.00,
+  "maxOrderAmount": 250.00
+}
